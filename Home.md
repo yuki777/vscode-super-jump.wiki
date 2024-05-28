@@ -1,2 +1,2 @@
 # Links
-- [[Settings.json]]
+- [[settings.json]]
