@@ -1,6 +1,30 @@
+## Sample
+
 ```json
 {
     "vscode-super-jump.configs": [
+        {
+            "targetLanguages": [
+                "php",
+            ],
+            "regex": "(foo|FOO)_(bar|BAR).txt",
+            "searchFileName": "$1/$2",
+            "searchFileNameConvertRules": [
+                "pascalCase"
+            ],
+            "searchDirectories": [
+                "path/to"
+            ],
+            "searchFileExtension": ".txt"
+        }
+    ]
+}
+```
+
+## BEAR.Sunday App Resource
+- `app://self/foo/bar` => `src/Resource/App/Foo/Bar.php`
+
+```json
         {
             "targetLanguages": [
                 "php",
@@ -16,8 +40,13 @@
                 "src/Resource/App"
             ],
             "searchFileExtension": ".php"
-        },
-        {
+        }
+```
+
+## BEAR.Sunday Page Resource
+- `page://self/foo/bar` => `src/Resource/Page/Foo/Bar.php`
+```json
+           {
             "targetLanguages": [
                 "php",
                 "twig",
@@ -35,27 +64,51 @@
                 "src/Resource/Page/Content"
             ],
             "searchFileExtension": ".php"
-        },
-        {
-            "targetLanguages": [
-                "php"
-            ],
-            "regex": "schema\\s?:\\s?'([^']*\\.json)'",
-            "searchFileName": "$1",
-            "searchDirectories": [
-                "var/json_schema"
-            ]
-        },
-        {
-            "targetLanguages": [
-                "php"
-            ],
-            "regex": "params\\s?:\\s?'([^']*\\.json)'",
-            "searchFileName": "$1",
-            "searchDirectories": [
-                "var/json_validate"
-            ]
         }
-    ]
-}
+```
+
+## JsonSchema schema
+- `#[JsonSchema(schema: 'article.get.json')]`
+```json
+    {
+      "targetLanguages": [
+        "php"
+      ],
+      "regex": "#\\[JsonSchema\\(.*?schema\\s?:\\s?'([^']*)'.*?\\)\\]",
+      "searchDirectories": [
+        "var/json_schema"
+      ],
+      "searchFileName": "$1",
+    }
+```
+
+## JsonSchema params
+- `#[JsonSchema(schema: 'article.post.json', params: 'article.post.json')]`
+```json
+    {
+      "targetLanguages": [
+        "php"
+      ],
+      "regex": "#\\[JsonSchema\\(.*?schema\\s?:\\s?'([^']*)'.*?\\)\\]",
+      "searchDirectories": [
+        "var/json_schema"
+      ],
+      "searchFileName": "$1",
+    }
+```
+
+## Ray.MediaQuery
+- `#[DbQuery(id:'foo')` => `var/db/sql/foo.sql`
+```json
+    {
+      "targetLanguages": [
+        "php"
+      ],
+      "regex": "DbQuery\\(id:'([^']*)'",
+      "searchDirectories": [
+        "var/db/sql"
+      ],
+      "searchFileName": "$1",
+      "searchFileExtension": ".sql",
+    }
 ```
