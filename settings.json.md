@@ -68,7 +68,7 @@
 ```
 
 ## JsonSchema schema
-- `#[JsonSchema(schema: 'article.get.json')]`
+- `#[JsonSchema(schema: 'article.get.json')]` => `var/json_schema/article.get.json`
 ```json
     {
       "targetLanguages": [
@@ -83,15 +83,15 @@
 ```
 
 ## JsonSchema params
-- `#[JsonSchema(schema: 'article.post.json', params: 'article.post.json')]`
+- `#[JsonSchema(schema: 'article.post.json', params: 'article.post.json')]` => `var/json_validate/article.post.json`
 ```json
     {
       "targetLanguages": [
         "php"
       ],
-      "regex": "#\\[JsonSchema\\(.*?schema\\s?:\\s?'([^']*)'.*?\\)\\]",
+      "regex": "#\\[JsonSchema\\(.*?params\\s?:\\s?'([^']*)'.*?\\)\\]",
       "searchDirectories": [
-        "var/json_schema"
+        "var/json_validate"
       ],
       "searchFileName": "$1",
     }
