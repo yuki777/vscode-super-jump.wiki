@@ -3,22 +3,22 @@
 
 ```json
 {
-    "vscode-super-jump.configs": [
-        {
-            "triggerLanguages": [
-                "php",
-            ],
-            "regex": "(foo|FOO)_(bar|BAR).txt",
-            "searchFileName": "$1/$2",
-            "searchFileNameConvertRules": [
-                "pascalCase"
-            ],
-            "searchDirectories": [
-                "path/to"
-            ],
-            "searchFileExtension": ".txt"
-        }
-    ]
+	"vscode-super-jump.configs": [
+	{
+		"triggerLanguages": [
+			"php",
+		],
+		"regex": "(foo|FOO)_(bar|BAR).txt",
+		"searchFileName": "$1/$2",
+		"searchFileNameConvertRules": [
+			"pascalCase"
+		],
+		"searchDirectories": [
+			"path/to"
+		],
+		"searchFileExtension": ".txt"
+	}
+	]
 }
 ```
 
@@ -27,42 +27,42 @@
 
 ```json
 {
-		"triggerLanguages": [
-				"php",
-				"twig",
-				"shellscript"
-		],
-		"regex": "app:\\/\\/self\\/([^'\"\\{\\?#]*)",
-		"searchFileName": "$1",
-		"searchFileNameConvertRules": [
-				"pascalCase"
-		],
-		"searchDirectories": [
-				"src/Resource/App"
-		],
-		"searchFileExtension": ".php"
+	"triggerLanguages": [
+		"php",
+		"twig",
+		"shellscript"
+	],
+	"regex": "app:\\/\\/self\\/([^'\"\\{\\?#]*)",
+	"searchFileName": "$1",
+	"searchFileNameConvertRules": [
+		"pascalCase"
+	],
+	"searchDirectories": [
+		"src/Resource/App"
+	],
+	"searchFileExtension": ".php"
 }
 ```
 
 ## BEAR.Sunday Page Resource
 - `page://self/foo/bar` => `src/Resource/Page/Foo/Bar.php`
 ```json
- {
+{
 	"triggerLanguages": [
-			"php",
-			"twig",
-			"shellscript"
+		"php",
+		"twig",
+		"shellscript"
 	],
 	"regex": "page:\\/\\/self\\/([^'\"\\{\\?#]*)",
 	"searchFileName": "$1",
 	"searchFileNameConvertRules": [
-			"pascalCase"
+		"pascalCase"
 	],
 	"searchDirectories": [
-			"src/Resource/Page",
-			"src/Resource/Page/Admin",
-			"src/Resource/Page/Cli",
-			"src/Resource/Page/Content"
+		"src/Resource/Page",
+	"src/Resource/Page/Admin",
+	"src/Resource/Page/Cli",
+	"src/Resource/Page/Content"
 	],
 	"searchFileExtension": ".php"
 }
