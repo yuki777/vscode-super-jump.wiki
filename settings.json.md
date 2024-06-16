@@ -32,31 +32,31 @@
     "shellscript"
   ],
   "regex": "app:\\/\\/self\\/([^'\"\\{\\?#]*)",
-    "searchFileName": "$1",
-    "searchFileNameConvertRules": [
-      "pascalCase"
-    ],
-    "searchDirectories": [
-      "src/Resource/App"
-    ],
-    "searchFileExtension": ".php"
-  }
+  "searchFileName": "$1",
+  "searchFileNameConvertRules": [
+    "pascalCase"
+  ],
+  "searchDirectories": [
+    "src/Resource/App"
+  ],
+  "searchFileExtension": ".php"
+}
 ```
 
 ## BEAR.Sunday Page Resource
 - `page://self/foo/bar` => `src/Resource/Page/Foo/Bar.php`
 ```json
 {
-"triggerLanguages": [
-  "php",
-  "twig",
-  "shellscript"
-],
-"regex": "page:\\/\\/self\\/([^'\"\\{\\?#]*)",
-  "searchFileName": "$1",
-  "searchFileNameConvertRules": [
-    "pascalCase"
+  "triggerLanguages": [
+    "php",
+    "twig",
+    "shellscript"
   ],
+  "regex": "page:\\/\\/self\\/([^'\"\\{\\?#]*)",
+    "searchFileName": "$1",
+    "searchFileNameConvertRules": [
+      "pascalCase"
+    ],
   "searchDirectories": [
     "src/Resource/Page",
     "src/Resource/Page/Admin",
@@ -105,11 +105,11 @@
     "php"
   ],
   "regex": "DbQuery\\(id:'([^']*)'",
-    "searchDirectories": [
-      "var/db/sql"
-    ],
-    "searchFileName": "$1",
-    "searchFileExtension": ".sql",
+  "searchDirectories": [
+    "var/db/sql"
+  ],
+  "searchFileName": "$1",
+  "searchFileExtension": ".sql",
 }
 ```
 
