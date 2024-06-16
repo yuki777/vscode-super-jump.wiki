@@ -72,6 +72,22 @@
       "searchFileName": "$1",
       "searchFileExtension": ".sql",
     },
+    // $map->get('/category', '/path/to') => src/Resource/Page/Category.php
+    {
+      "triggerLanguages": [
+        "php"
+      ],
+      "regex": "(route|get|delete|head|options|patch|post|put)\\(['\"]([^'\"]*?)['\"]",
+      "searchFileName": "$2",
+      "searchFileNameConvertRules": [
+        "pascalCase"
+      ],
+      "searchDirectories": [
+        "src/Resource/Page",
+        "src/Resource/Page/Content"
+      ],
+      "searchFileExtension": ".php",
+    },
   ]
 }
 ```
