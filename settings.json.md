@@ -1,24 +1,23 @@
-
 ## Sample
 
 ```json
 {
-	"vscode-super-jump.configs": [
-	{
-		"triggerLanguages": [
-			"php",
-		],
-		"regex": "(foo|FOO)_(bar|BAR).txt",
-		"searchFileName": "$1/$2",
-		"searchFileNameConvertRules": [
-			"pascalCase"
-		],
-		"searchDirectories": [
-			"path/to"
-		],
-		"searchFileExtension": ".txt"
-	}
-	]
+  "vscode-super-jump.configs": [
+    {
+      "triggerLanguages": [
+        "php",
+      ],
+      "regex": "(foo|FOO)_(bar|BAR).txt",
+      "searchFileName": "$1/$2",
+      "searchFileNameConvertRules": [
+        "pascalCase"
+      ],
+      "searchDirectories": [
+        "path/to"
+      ],
+      "searchFileExtension": ".txt"
+    }
+  ]
 }
 ```
 
@@ -27,44 +26,44 @@
 
 ```json
 {
-	"triggerLanguages": [
-		"php",
-		"twig",
-		"shellscript"
-	],
-	"regex": "app:\\/\\/self\\/([^'\"\\{\\?#]*)",
-	"searchFileName": "$1",
-	"searchFileNameConvertRules": [
-		"pascalCase"
-	],
-	"searchDirectories": [
-		"src/Resource/App"
-	],
-	"searchFileExtension": ".php"
-}
+  "triggerLanguages": [
+    "php",
+    "twig",
+    "shellscript"
+  ],
+  "regex": "app:\\/\\/self\\/([^'\"\\{\\?#]*)",
+    "searchFileName": "$1",
+    "searchFileNameConvertRules": [
+      "pascalCase"
+    ],
+    "searchDirectories": [
+      "src/Resource/App"
+    ],
+    "searchFileExtension": ".php"
+  }
 ```
 
 ## BEAR.Sunday Page Resource
 - `page://self/foo/bar` => `src/Resource/Page/Foo/Bar.php`
 ```json
 {
-	"triggerLanguages": [
-		"php",
-		"twig",
-		"shellscript"
-	],
-	"regex": "page:\\/\\/self\\/([^'\"\\{\\?#]*)",
-	"searchFileName": "$1",
-	"searchFileNameConvertRules": [
-		"pascalCase"
-	],
-	"searchDirectories": [
-		"src/Resource/Page",
-	"src/Resource/Page/Admin",
-	"src/Resource/Page/Cli",
-	"src/Resource/Page/Content"
-	],
-	"searchFileExtension": ".php"
+"triggerLanguages": [
+  "php",
+  "twig",
+  "shellscript"
+],
+"regex": "page:\\/\\/self\\/([^'\"\\{\\?#]*)",
+  "searchFileName": "$1",
+  "searchFileNameConvertRules": [
+    "pascalCase"
+  ],
+  "searchDirectories": [
+    "src/Resource/Page",
+    "src/Resource/Page/Admin",
+    "src/Resource/Page/Cli",
+    "src/Resource/Page/Content"
+  ],
+  "searchFileExtension": ".php"
 }
 ```
 
@@ -72,14 +71,14 @@
 - `#[JsonSchema(schema: 'article.get.json')]` => `var/json_schema/article.get.json`
 ```json
 {
-	"triggerLanguages": [
-		"php"
-	],
-	"regex": "#\\[JsonSchema\\(.*?schema\\s?:\\s?'([^']*)'.*?\\)\\]",
-	"searchDirectories": [
-		"var/json_schema"
-	],
-	"searchFileName": "$1",
+  "triggerLanguages": [
+    "php"
+  ],
+  "regex": "#\\[JsonSchema\\(.*?schema\\s?:\\s?'([^']*)'.*?\\)\\]",
+  "searchDirectories": [
+    "var/json_schema"
+  ],
+  "searchFileName": "$1",
 }
 ```
 
@@ -87,14 +86,14 @@
 - `#[JsonSchema(schema: 'article.post.json', params: 'article.post.json')]` => `var/json_validate/article.post.json`
 ```json
 {
-	"triggerLanguages": [
-		"php"
-	],
-	"regex": "#\\[JsonSchema\\(.*?params\\s?:\\s?'([^']*)'.*?\\)\\]",
-	"searchDirectories": [
-		"var/json_validate"
-	],
-	"searchFileName": "$1",
+  "triggerLanguages": [
+    "php"
+  ],
+  "regex": "#\\[JsonSchema\\(.*?params\\s?:\\s?'([^']*)'.*?\\)\\]",
+  "searchDirectories": [
+    "var/json_validate"
+  ],
+  "searchFileName": "$1",
 }
 ```
 
@@ -102,15 +101,15 @@
 - `#[DbQuery(id:'foo')` => `var/db/sql/foo.sql`
 ```json
 {
-	"triggerLanguages": [
-		"php"
-	],
-	"regex": "DbQuery\\(id:'([^']*)'",
-	"searchDirectories": [
-		"var/db/sql"
-	],
-	"searchFileName": "$1",
-	"searchFileExtension": ".sql",
+  "triggerLanguages": [
+    "php"
+  ],
+  "regex": "DbQuery\\(id:'([^']*)'",
+    "searchDirectories": [
+      "var/db/sql"
+    ],
+    "searchFileName": "$1",
+    "searchFileExtension": ".sql",
 }
 ```
 
