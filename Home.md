@@ -1,2 +1,3 @@
-# Links
-- [[settings.json]]
+## `settings.json`
+- [[Sample]]
+- [[BEAR.Sunday]]
