@@ -65,7 +65,7 @@
       "triggerLanguages": [
         "php"
       ],
-      "regex": "DbQuery\\(id:'([^']*)'",
+      "regex": "DbQuery\\(id\\s?:\\s?'([^']*)'",
       "searchDirectories": [
         "var/db/sql"
       ],
