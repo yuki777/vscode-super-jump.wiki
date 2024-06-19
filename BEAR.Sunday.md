@@ -88,7 +88,22 @@
       ],
       "searchFileExtension": ".php",
     },
+    // WebQuery('foo') => var/web_query.json
+    {
+      "triggerLanguages": [
+        "php"
+      ],
+      "regex": "WebQuery\\('[^']*'",
+      "searchDirectories": [
+        "var"
+      ],
+      "searchFileName": "web_query",
+      "searchFileExtension": ".json",
+    },
+    // Auth(redirect: '/my-page/')] => src/Resource/Page/Content/MyPage.php
+    // Link(rel: 'article', href: '/api/article{?ulid}'] => src/Resource/Page/Admin/Api/Article.php
   ]
 }
 ```
+
 
