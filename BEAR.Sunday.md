@@ -105,6 +105,7 @@
     // Link(rel: 'article', href: '/api/article{?ulid}'] => src/Resource/Page/Admin/Api/Article.php
     // #[Named('getFoo')] => var/db/sql/getFoo.sql
     // #[Sql('getFoo')] => var/db/sql/getFoo.sql
+    // $this->query['getFoo'] => var/db/sql/getFoo.sql
     // #[Refresh(uri: 'app://self/foo{?id}')]
     // #[Route('/foo/bar')]
     // #[SurrogateKey(vary: ['id'], uri: ['app://self/blogger{?id}'])]
