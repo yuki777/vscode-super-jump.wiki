@@ -1,3 +1,4 @@
+```json
 {
   "vscode-super-jump.configs": [
     // app://self/foo/bar => src/Resource/App/Foo/Bar.php
@@ -116,7 +117,7 @@
     },
   ]
 }
-
+```
 
 ## TODO
 - app or page
