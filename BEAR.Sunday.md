@@ -108,15 +108,19 @@
 
 
 ## TODO
-- Auth(redirect: '/my-page/')] => src/Resource/Page/Content/MyPage.php
-- Link(rel: 'article', href: '/api/article{?ulid}'] => src/Resource/Page/Admin/Api/Article.php
-- #[Named('getFoo')] => var/db/sql/getFoo.sql
-- #[Sql('getFoo')] => var/db/sql/getFoo.sql
-- $this->query['getFoo'] => var/db/sql/getFoo.sql
-- #[Refresh(uri: 'app://self/foo{?id}')]
-- #[Route('/foo/bar')]
-- #[SurrogateKey(vary: ['id'], uri: ['app://self/blogger{?id}'])]
-- #[RefreshBy(['app://self/foo', 'app://self/bar'])]
-- $this->router->generate('/foo/bar')
-- render('/foo/bar')
-
+- app or page
+  - 'app://self/article' => src/Resource/App/Article.php
+  - 'page://self/article' => src/Resource/Page/Content/Article.php
+  - #[Refresh(uri: 'app://self/foo{?id}')]
+  - #[SurrogateKey(vary: ['id'], uri: ['app://self/blogger{?id}'])]
+  - #[RefreshBy(['app://self/foo', 'app://self/bar'])]
+- path
+  - #[Route('/foo/bar')]
+  - Auth(redirect: '/my-page/')] => src/Resource/Page/Content/MyPage.php
+  - Link(rel: 'article', href: '/api/article{?ulid}'] => src/Resource/Page/Admin/Api/Article.php
+  - $this->router->generate('/foo/bar')
+  - render('/foo/bar')
+- sql
+  - #[Named('getFoo')] => var/db/sql/getFoo.sql
+  - #[Sql('getFoo')] => var/db/sql/getFoo.sql
+  - $this->query['getFoo'] => var/db/sql/getFoo.sql
