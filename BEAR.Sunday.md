@@ -1,6 +1,3 @@
-## BEAR.Sunday settings.json
-
-```jsonc
 {
   "vscode-super-jump.configs": [
     // app://self/foo/bar => src/Resource/App/Foo/Bar.php
@@ -102,9 +99,23 @@
       "searchFileName": "web_query",
       "searchFileExtension": ".json",
     },
+    // #[Route('/foo/bar')] => src/Resource/Page/Content/Foo/Bar.php
+    {
+      "triggerLanguages": [
+        "php"
+      ],
+      "regex": "Route\\(['\"]([^'\"]*)['\"]",
+      "searchFileName": "$1",
+      "searchFileNameConvertRules": [
+        "pascalCase"
+      ],
+      "searchDirectories": [
+        "src/Resource/Page/Content"
+      ],
+      "searchFileExtension": ".php",
+    },
   ]
 }
-```
 
 
 ## TODO
@@ -118,13 +129,13 @@
   - [x] #[JsonSchema(schema: 'article.get.json')] => var/json_schema/article.get.json
   - [x] #[JsonSchema(schema: 'article.post.json', params: 'article.post.json')] => var/json_validate/article.post.json
 - path
-  - [ ] #[Route('/foo/bar')] => src/Resource/Page/Foo/Bar.php
-  - [ ] Auth(redirect: '/my-page/')] => src/Resource/Page/Content/MyPage.php
-  - [ ] Link(rel: 'article', href: '/api/article{?ulid}'] => src/Resource/Page/Admin/Api/Article.php
-  - [ ] render('/foo/bar') => src/Resource/Page/Foo/Bar.php
-  - [ ] $this->router->generate('/foo/bar') => src/Resource/Page/Foo/Bar.php
   - [x] $map->get('/category', '/path/to') => src/Resource/Page/Category.php
   - [x] $map->route('/my-page', '/path/to'); => src/Resource/Page/MyPage.php
+  - [ ] render('/foo/bar') => src/Resource/Page/Foo/Bar.php
+  - [ ] $this->router->generate('/foo/bar') => src/Resource/Page/Foo/Bar.php
+  - [x] #[Route('/foo/bar')] => src/Resource/Page/Content/Foo/Bar.php
+  - [ ] Auth(redirect: '/my-page/')] => src/Resource/Page/Content/MyPage.php
+  - [ ] Link(rel: 'article', href: '/api/article{?ulid}'] => src/Resource/Page/Admin/Api/Article.php
 - query
   - [ ] WebQuery('foo') => var/web_query.json
   - [x] #[DbQuery(id:'foo') => var/db/sql/foo.sql
