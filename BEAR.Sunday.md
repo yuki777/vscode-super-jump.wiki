@@ -1,4 +1,4 @@
-```json
+```jsonc
 {
   "vscode-super-jump.configs": [
     // app://self/foo/bar => src/Resource/App/Foo/Bar.php
