@@ -132,8 +132,8 @@
 - path
   - [x] $map->get('/category', '/path/to') => src/Resource/Page/Category.php
   - [x] $map->route('/my-page', '/path/to'); => src/Resource/Page/MyPage.php
-  - [ ] render('/foo/bar') => src/Resource/Page/Foo/Bar.php
-  - [ ] $this->router->generate('/foo/bar') => src/Resource/Page/Foo/Bar.php
+  - [x] render('/foo/bar') => src/Resource/Page/Foo/Bar.php
+  - [x] $this->router->generate('/foo/bar') => src/Resource/Page/Foo/Bar.php
   - [x] #[Route('/foo/bar')] => src/Resource/Page/Content/Foo/Bar.php
   - [ ] Auth(redirect: '/my-page/')] => src/Resource/Page/Content/MyPage.php
   - [ ] Link(rel: 'article', href: '/api/article{?ulid}'] => src/Resource/Page/Admin/Api/Article.php
