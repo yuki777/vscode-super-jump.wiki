@@ -109,18 +109,25 @@
 
 ## TODO
 - app or page
-  - 'app://self/article' => src/Resource/App/Article.php
-  - 'page://self/article' => src/Resource/Page/Content/Article.php
-  - #[Refresh(uri: 'app://self/foo{?id}')]
-  - #[SurrogateKey(vary: ['id'], uri: ['app://self/blogger{?id}'])]
-  - #[RefreshBy(['app://self/foo', 'app://self/bar'])]
+  - [x] 'app://self/article' => src/Resource/App/Article.php
+  - [x] 'page://self/article' => src/Resource/Page/Content/Article.php
+  - [x] #[Refresh(uri: 'app://self/foo{?id}')]
+  - [x] #[SurrogateKey(vary: ['id'], uri: ['app://self/blogger{?id}'])]
+  - [x] #[RefreshBy(['app://self/foo', 'app://self/bar'])]
+- json schema
+  - [x] #[JsonSchema(schema: 'article.get.json')] => var/json_schema/article.get.json
+  - [x] #[JsonSchema(schema: 'article.post.json', params: 'article.post.json')] => var/json_validate/article.post.json
 - path
-  - #[Route('/foo/bar')]
-  - Auth(redirect: '/my-page/')] => src/Resource/Page/Content/MyPage.php
-  - Link(rel: 'article', href: '/api/article{?ulid}'] => src/Resource/Page/Admin/Api/Article.php
-  - $this->router->generate('/foo/bar')
-  - render('/foo/bar')
-- sql
-  - #[Named('getFoo')] => var/db/sql/getFoo.sql
-  - #[Sql('getFoo')] => var/db/sql/getFoo.sql
-  - $this->query['getFoo'] => var/db/sql/getFoo.sql
+  - [ ] #[Route('/foo/bar')]
+  - [ ] Auth(redirect: '/my-page/')] => src/Resource/Page/Content/MyPage.php
+  - [ ] Link(rel: 'article', href: '/api/article{?ulid}'] => src/Resource/Page/Admin/Api/Article.php
+  - [ ] $this->router->generate('/foo/bar')
+  - [ ] render('/foo/bar')
+  - [x] $map->get('/category', '/path/to') => src/Resource/Page/Category.php
+  - [x] $map->route('/my-page', '/path/to'); => src/Resource/Page/MyPage.php
+- query
+  - [ ] WebQuery('foo') => var/web_query.json
+  - [x] #[DbQuery(id:'foo') => var/db/sql/foo.sql
+  - [ ] #[Named('getFoo')] => var/db/sql/getFoo.sql
+  - [ ] #[Sql('getFoo')] => var/db/sql/getFoo.sql
+  - [ ] $this->query['getFoo'] => var/db/sql/getFoo.sql
