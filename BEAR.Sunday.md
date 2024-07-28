@@ -111,18 +111,18 @@
 - app or page
   - [x] 'app://self/article' => src/Resource/App/Article.php
   - [x] 'page://self/article' => src/Resource/Page/Content/Article.php
-  - [x] #[Refresh(uri: 'app://self/foo{?id}')]
-  - [x] #[SurrogateKey(vary: ['id'], uri: ['app://self/blogger{?id}'])]
-  - [x] #[RefreshBy(['app://self/foo', 'app://self/bar'])]
+  - [x] #[Refresh(uri: 'app://self/foo{?id}')] => src/Resource/App/Foo.php
+  - [x] #[SurrogateKey(vary: ['id'], uri: ['app://self/blogger{?id}'])] => src/Resource/App/Blogger.php
+  - [x] #[RefreshBy(['app://self/foo', 'app://self/bar'])] => src/Resource/App/Foo.php
 - json schema
   - [x] #[JsonSchema(schema: 'article.get.json')] => var/json_schema/article.get.json
   - [x] #[JsonSchema(schema: 'article.post.json', params: 'article.post.json')] => var/json_validate/article.post.json
 - path
-  - [ ] #[Route('/foo/bar')]
+  - [ ] #[Route('/foo/bar')] => src/Resource/Page/Foo/Bar.php
   - [ ] Auth(redirect: '/my-page/')] => src/Resource/Page/Content/MyPage.php
   - [ ] Link(rel: 'article', href: '/api/article{?ulid}'] => src/Resource/Page/Admin/Api/Article.php
-  - [ ] $this->router->generate('/foo/bar')
-  - [ ] render('/foo/bar')
+  - [ ] render('/foo/bar') => src/Resource/Page/Foo/Bar.php
+  - [ ] $this->router->generate('/foo/bar') => src/Resource/Page/Foo/Bar.php
   - [x] $map->get('/category', '/path/to') => src/Resource/Page/Category.php
   - [x] $map->route('/my-page', '/path/to'); => src/Resource/Page/MyPage.php
 - query
@@ -131,3 +131,4 @@
   - [ ] #[Named('getFoo')] => var/db/sql/getFoo.sql
   - [ ] #[Sql('getFoo')] => var/db/sql/getFoo.sql
   - [ ] $this->query['getFoo'] => var/db/sql/getFoo.sql
+
