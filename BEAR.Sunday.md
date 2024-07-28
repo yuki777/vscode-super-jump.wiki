@@ -132,27 +132,25 @@
 ```
 
 ## TODO
-- app or page
-  - [x] 'app://self/article' => src/Resource/App/Article.php
-  - [x] 'page://self/article' => src/Resource/Page/Content/Article.php
-  - [x] #[Refresh(uri: 'app://self/foo{?id}')] => src/Resource/App/Foo.php
-  - [x] #[SurrogateKey(vary: ['id'], uri: ['app://self/blogger{?id}'])] => src/Resource/App/Blogger.php
-  - [x] #[RefreshBy(['app://self/foo', 'app://self/bar'])] => src/Resource/App/Foo.php
-- json schema
-  - [x] #[JsonSchema(schema: 'article.get.json')] => var/json_schema/article.get.json
-  - [x] #[JsonSchema(schema: 'article.post.json', params: 'article.post.json')] => var/json_validate/article.post.json
-- path
-  - [x] $map->get('/category', '/path/to') => src/Resource/Page/Category.php
-  - [x] $map->route('/my-page', '/path/to'); => src/Resource/Page/MyPage.php
-  - [x] render('/foo/bar') => src/Resource/Page/Foo/Bar.php
-  - [x] $this->router->generate('/foo/bar') => src/Resource/Page/Foo/Bar.php
-  - [x] #[Route('/foo/bar')] => src/Resource/Page/Content/Foo/Bar.php
-  - [ ] Auth(redirect: '/my-page/')] => src/Resource/Page/Content/MyPage.php
-  - [ ] Link(rel: 'article', href: '/api/article{?ulid}'] => src/Resource/Page/Admin/Api/Article.php
-- query
-  - [ ] WebQuery('foo') => var/web_query.json
-  - [x] #[DbQuery(id:'foo') => var/db/sql/foo.sql
-  - [ ] #[Named('getFoo')] => var/db/sql/getFoo.sql
-  - [ ] #[Sql('getFoo')] => var/db/sql/getFoo.sql
-  - [ ] $this->query['getFoo'] => var/db/sql/getFoo.sql
 
+| Category | Code | Jump to | Status |
+|---------|-----|-------------|------|
+| app or page | 'app://self/article' | src/Resource/App/Article.php | ✅ |
+| | 'page://self/article' | src/Resource/Page/Content/Article.php | ✅ |
+| | #[Refresh(uri: 'app://self/foo{?id}')] | src/Resource/App/Foo.php | ✅ |
+| | #[SurrogateKey(vary: ['id'], uri: ['app://self/blogger{?id}'])] | src/Resource/App/Blogger.php | ✅ |
+| | #[RefreshBy(['app://self/foo', 'app://self/bar'])] | src/Resource/App/Foo.php | ✅ |
+| json schema | #[JsonSchema(schema: 'article.get.json')] | var/json_schema/article.get.json | ✅ |
+| | #[JsonSchema(schema: 'article.post.json', params: 'article.post.json')] | var/json_validate/article.post.json | ✅ |
+| path | $map->get('/category', '/path/to') | src/Resource/Page/Category.php | ✅ |
+| | $map->route('/my-page', '/path/to'); | src/Resource/Page/MyPage.php | ✅ |
+| | render('/foo/bar') | src/Resource/Page/Foo/Bar.php | ✅ |
+| | $this->router->generate('/foo/bar') | src/Resource/Page/Foo/Bar.php | ✅ |
+| | #[Route('/foo/bar')] | src/Resource/Page/Content/Foo/Bar.php | ✅ |
+| | Auth(redirect: '/my-page/')] | src/Resource/Page/Content/MyPage.php | ❌ |
+| | Link(rel: 'article', href: '/api/article{?ulid}'] | src/Resource/Page/Admin/Api/Article.php | ❌ |
+| query | WebQuery('foo') | var/web_query.json | ❌ |
+| | #[DbQuery(id:'foo') | var/db/sql/foo.sql | ✅ |
+| | #[Named('getFoo')] | var/db/sql/getFoo.sql | ❌ |
+| | #[Sql('getFoo')] | var/db/sql/getFoo.sql | ❌ |
+| | $this->query['getFoo'] | var/db/sql/getFoo.sql | ❌ |
